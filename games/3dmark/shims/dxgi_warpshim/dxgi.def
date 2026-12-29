@@ -1,0 +1,11 @@
+; Copyright (c) 2026 distal-eng (AI-generated; see NOTICE)
+; SPDX-License-Identifier: Apache-2.0
+LIBRARY dxgi.dll
+EXPORTS
+    CreateDXGIFactory
+    CreateDXGIFactory1
+    CreateDXGIFactory2
+    DXGID3D10CreateDevice
+    DXGID3D10RegisterLayers
+    DXGIGetDebugInterface1
+    DXGIDeclareAdapterRemovalSupport
