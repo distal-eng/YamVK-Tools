@@ -24,10 +24,10 @@ identity spoofing or custom `MVK_CONFIG_*` overrides.
 - **No GPU spoofing or subgroup override required:** CS2 automatically adapts to Metal's native
   fragment and compute subgroup stages and emits zero vertex-stage `simd_*` operations on default
   `YamVK` settings (`MVK_CONFIG_SPOOF_SUBGROUP_STAGES` left at default `0`).
-- **First-launch cold shader compilation:** Expect roughly 1–2 minutes of initial pauses on the
-  main menu and during the first map load while `MTLCompilerService` compiles shaders and populates
-  `YamVK`'s persistent Metal binary archive cache. Subsequent warm launches reuse the cached
-  archive.
+- **First-launch and on-demand shader compilation:** Expect ~1–2 minutes of initial pauses on the
+  main menu and brief first-encounter hitches as new maps or effects appear while
+  `MTLCompilerService` populates `YamVK`'s persistent Metal binary archive cache (see
+  [Known Issues](#known-issues)).
 
 ## Setup
 
@@ -83,14 +83,41 @@ identity spoofing or custom `MVK_CONFIG_*` overrides.
 5. Launch Counter-Strike 2 from Steam, allow initial shader compilation to settle on the main menu,
    and select **Play -> Practice** to play offline vs. bots.
 
+## Known Issues
+
+- **No upfront startup shader precompilation:** Unlike engines that precompile all shaders behind a
+  loading screen, Source 2's Vulkan renderer relies on Steam Shader Pre-Caching (Fossilize) on
+  Linux/Steam Deck and `VK_EXT_graphics_pipeline_library` (`GPL`) for fast runtime linking. Under
+  Windows Steam in CrossOver, Steam does not perform Fossilize background shader precompilation
+  (leaving CS2 with an effectively empty pre-cache database) and `YamVK` does not yet expose
+  `VK_EXT_graphics_pipeline_library`, so new maps, weapon/muzzle effects, smokes, and HUD elements
+  compile lazily on first sight.
+- **Single-threaded draw-time stalls for dynamic `mipLodBias` / reduction samplers:** Although
+  Counter-Strike 2 spawns background pipeline compilation threads, on GPUs where sampler
+  `mipLodBias` or reduction mode is emulated in shaders (`Apple9`), pipelines that dynamically bind
+  those samplers currently compile their sampler-lowering twin synchronously on the render thread on
+  first draw (`vkQueueSubmit`). This serializes those first-encounter compilations to a single
+  `MTLCompilerService` worker and briefly pauses rendering until each twin finishes.
+- **Persistent cache vs. `VkPipelineCache` serialization warnings:** `YamVK`'s persistent Metal
+  binary archive cache (`MVK_CONFIG_PERSISTENT_PIPELINE_CACHE=1`, enabled by default) stores
+  compiled GPU binaries in immutable archives across restarts, so each first-encounter hitch
+  generally happens only once (running a short 1–2 minute offline Practice warmup or map
+  fly-through pre-warms most common combat and HUD shaders). Counter-Strike 2's own incremental
+  `VkPipelineCache` flushes can still log non-fatal `MTLBinaryArchive` serialization warnings
+  (`expecting 'fragment' stage`) and reduce warm-start hits in CS2's own pipeline cache blob due to
+  a Metal binary-archive limitation when re-serializing mutable archives whose pipelines share
+  vertex shaders; `YamVK`'s persistent disk archive is unaffected and rendering is not blocked.
+
 ## Troubleshooting
 
 - **Crash on startup before the main menu:** Confirm `"CX_GRAPHICS_BACKEND" = "dxvk"` (not
   `"d3dmetal"`) is active under `[EnvironmentVariables]` in `cxbottle.conf`, and perform a full
   Steam restart (`cxbottle.conf` is read only at process start).
-- **Initial main menu or map-load pause:** Cold `MTLCompilerService` compilation can pause
-  presentation for ~1–2 minutes on the first launch while populating the persistent Metal binary
-  archive cache. Wait for compilation to complete before retrying.
+- **Initial main menu pause or mid-map shader hitches:** Cold `MTLCompilerService` compilation can
+  pause presentation for ~1–2 minutes on the first launch and hitch briefly on first sight of new
+  map areas or effects while populating `YamVK`'s persistent Metal binary archive cache (see
+  [Known Issues](#known-issues)). Warm up a map with a brief offline Practice session before
+  playing.
 - **Non-fatal driver log warnings:** `Metal does not support disabling primitive restart` and
   occasional `MTLBinaryArchive` serialization warnings (`expecting 'fragment' stage`) may appear in
   driver logs during map loads and do not block rendering.
