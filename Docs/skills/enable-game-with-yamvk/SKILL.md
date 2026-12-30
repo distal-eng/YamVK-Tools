@@ -43,7 +43,7 @@ bash Docs/tools/stop_game.sh --bottle "$BOTTLE" --sweep
 ### 3. Apply a Title Profile or Minimal Variables
 
 Check whether a curated profile already exists under `games/<slug>/` (`doom-the-dark-ages`,
-`3dmark`, `petafab`, `doom-2016`, `doom-eternal`, `half-life-2`, `ezbench`).
+`3dmark`, `petafab`, `doom-2016`, `doom-eternal`, `half-life-2`, `ezbench`, `cs2`).
 Preview and merge its `[EnvironmentVariables]` entries without touching `[Bottle]` metadata:
 
 ```sh
@@ -58,7 +58,8 @@ For a new title without a dedicated profile:
 
 - Start with `YamVK` defaults (`WINEMSYNC=1` only; avoid forcing knobs that are already default-on).
 - Select `"CX_GRAPHICS_BACKEND" = "d3dmetal"` for D3D12 titles or Vulkan titles using Streamline
-  and MetalFX, or `"CX_GRAPHICS_BACKEND" = "dxvk"` for D3D9/D3D11 titles.
+  and MetalFX, or `"CX_GRAPHICS_BACKEND" = "dxvk"` for D3D9/D3D11 titles and non-Streamline Vulkan
+  titles (where `d3dmetal`'s `dxgi.dll` can interfere at startup).
 - Never leave `"MVK_CONFIG_USE_MTLHEAP" = "0"` set on placement-sparse titles.
 - Only arm `"MVK_CONFIG_EMULATE_INT64_ATOMICS" = "1"` if the title hard-requires 64-bit buffer
   atomics.

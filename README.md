@@ -49,6 +49,7 @@ designed to be merged into a user's CrossOver bottle (never overwriting `[Bottle
 | **DOOM Eternal** | `782330` | Playable w/ RT | Vulkan | [`games/doom-eternal/`](games/doom-eternal/README.md) | idTech7 Vulkan + ray reflections on YamVK defaults (`MVK_CONFIG_TOLERATE_UNSUPPORTED_FEATURES=1`) |
 | **Half-Life 2** | `220` | Playable | DXVK (D3D9) | [`games/half-life-2/`](games/half-life-2/README.md) | Exercises DXVK D3D9 geometry shader, transform feedback, and dithering paths |
 | **EzBench** | `770170` | Playable Benchmark | DXVK (D3D11) | [`games/ezbench/`](games/ezbench/README.md) | Benchmark exercising Geometry-to-Mesh and fragment interface harmonization via DXVK |
+| **Counter-Strike 2** | `730` | Playable (Offline / `-insecure`) | Vulkan (`-vulkan`) | [`games/cs2/`](games/cs2/README.md) | `-vulkan -insecure` offline only (VAC warning); requires `CX_GRAPHICS_BACKEND=dxvk` (avoids `d3dmetal` `dxgi.dll` crash); zero `MVK_*` overrides or GPU spoofing |
 
 ### Official Prebuilt Releases
 
