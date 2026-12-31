@@ -32,8 +32,8 @@ the DLL.
 ## Building From Source (or Downloading Prebuilt Releases)
 
 This repository is source-only. Official prebuilt `x64/dxgi.dll` and `arm64/dxgi.dll` binaries are
-published in `YamVK-Tools-1.0-dxgi-warpshim.zip` alongside `SHA256SUMS.txt` on
-[`distal-eng/YamVK-Tools` GitHub Releases](https://github.com/distal-eng/YamVK-Tools/releases).
+published in `YamVK-Tools-1.0-dxgi-warpshim.zip` alongside `YamVK-Tools-1.0-SHA256SUMS.txt` on
+[`distal-eng/YamVK` GitHub Releases](https://github.com/distal-eng/YamVK/releases).
 
 ### Toolchain Prerequisites
 

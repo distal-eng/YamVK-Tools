@@ -54,20 +54,19 @@ designed to be merged into a user's CrossOver bottle (never overwriting `[Bottle
 ### Official Prebuilt Releases
 
 This git repository is **100% source-only** (zero `.dll`, `.exe`, or Mach-O binaries are committed
-to git). Official prebuilt release archives are built from tagged commits and published alongside
-cryptographic checksums on GitHub Releases:
+to git). All official prebuilt release archives for both `YamVK` and `YamVK-Tools` are built from
+tagged commits and published together alongside cryptographic checksums on
+[**`distal-eng/YamVK` GitHub Releases**](https://github.com/distal-eng/YamVK/releases):
 
-- **`YamVK-Tools` Releases ([`github.com/distal-eng/YamVK-Tools/releases`](https://github.com/distal-eng/YamVK-Tools/releases)):**
-  `YamVK-Tools-1.0-dxgi-warpshim.zip` (`x64/dxgi.dll`, `arm64/dxgi.dll`, `LICENSE`, `NOTICE`,
-  `README.md`) + `SHA256SUMS.txt`.
-- **`YamVK` Releases ([`github.com/distal-eng/YamVK/releases`](https://github.com/distal-eng/YamVK/releases)):**
-  `YamVK-1.0-macOS-universal.zip` (universal `arm64` + `x86_64` ad-hoc-signed `libMoltenVK.dylib`,
-  `MoltenVK_icd.json`, `dlss/{_nvngx,nvngx}.dll`, notices) + `SHA256SUMS.txt`.
+- **`YamVK-1.0-macOS-universal.zip`** (universal `arm64` + `x86_64` ad-hoc-signed `libMoltenVK.dylib`,
+  `MoltenVK_icd.json`, `dlss/{_nvngx,nvngx}.dll`, notices) + `YamVK-1.0-SHA256SUMS.txt`.
+- **`YamVK-Tools-1.0-dxgi-warpshim.zip`** (`x64/dxgi.dll`, `arm64/dxgi.dll`, `LICENSE`, `NOTICE`,
+  `README.md`) + `YamVK-Tools-1.0-SHA256SUMS.txt`.
 
 Verify downloads before extracting:
 
 ```sh
-shasum -a 256 -c SHA256SUMS.txt
+shasum -a 256 -c YamVK-Tools-1.0-SHA256SUMS.txt
 unzip YamVK-Tools-1.0-dxgi-warpshim.zip -d dxgi-warpshim
 ```
 

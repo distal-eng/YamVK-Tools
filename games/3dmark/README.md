@@ -23,8 +23,8 @@ a `NULL` adapter when the runtime reports no WARP device. Place the matching-arc
 app-local `dxgi.dll` proxy next to the benchmark executable:
 
 - **Option A — Official Prebuilt Release Archive:** Download `YamVK-Tools-1.0-dxgi-warpshim.zip` and
-  `SHA256SUMS.txt` from [`distal-eng/YamVK-Tools` GitHub Releases](https://github.com/distal-eng/YamVK-Tools/releases),
-  verify with `shasum -a 256 -c SHA256SUMS.txt`, and copy `x64/dxgi.dll` or `arm64/dxgi.dll` from
+  `YamVK-Tools-1.0-SHA256SUMS.txt` from [`distal-eng/YamVK` GitHub Releases](https://github.com/distal-eng/YamVK/releases),
+  verify with `shasum -a 256 -c YamVK-Tools-1.0-SHA256SUMS.txt`, and copy `x64/dxgi.dll` or `arm64/dxgi.dll` from
   the extracted archive.
 - **Option B — Build From Source:**
   ```sh
