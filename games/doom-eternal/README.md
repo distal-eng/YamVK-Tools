@@ -1,16 +1,14 @@
 # DOOM Eternal
 
 - **Steam AppID:** `782330`
-- **Status:** Playable w/ RT (Ray-Traced Reflections)
+- **Status:** Playable (Ray Tracing currently disabled — see [Known Issues](#known-issues))
 - **Graphics API:** Vulkan (idTech7)
 - **Minimum Hardware / OS:** `Apple9` GPU (`M3` / `A17 Pro`+) and `macOS 27+`
 - **Profile:** [`cxbottle.env.conf`](cxbottle.env.conf)
 
 ## Overview
 
-DOOM Eternal runs natively on Vulkan via idTech7 and supports ray-traced reflections through
-`YamVK`'s Vulkan ray-tracing (`VK_KHR_ray_query` / `VK_KHR_acceleration_structure`) implementation
-on Apple Silicon.
+DOOM Eternal runs natively on Vulkan via idTech7 on Apple Silicon with `YamVK`.
 
 `MVK_CONFIG_SPOOF_SUBGROUP_STAGES=51` adds the `VERTEX` subgroup-stage bit (`0x33`) required by
 idTech7's device check, `MVK_CONFIG_TOLERATE_UNSUPPORTED_FEATURES=1` allows `vkCreateDevice` to
@@ -47,5 +45,11 @@ and the RTX 4090 `MVK_CONFIG_SPOOF_*` keys satisfy `idTechLauncher.exe` vendor v
 4. Launch DOOM Eternal from Steam. If `idTechLauncher.exe` opens a blank or invisible Electron
    window under CrossOver, add `--in-process-gpu` in Steam -> *DOOM Eternal* -> **Properties ->
    Launch Options** (and you can check **"Skip the Launcher and open DOOM Eternal (Original)"**
-   inside the launcher). Ray-traced reflections can be toggled in the in-game **Video** settings
-   menu.
+   inside the launcher).
+
+## Known Issues
+
+- **Ray Tracing causes a crash:** Enabling **Raytracing** in the in-game **Video** settings menu
+  currently causes DOOM Eternal to crash during Vulkan acceleration-structure build submission.
+  This is a known issue in `YamVK` 1.0 whose root cause has been identified, and a fix is planned
+  for an upcoming release. Keep **Raytracing** set to **Off** in the meantime.
